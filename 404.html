@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404, não achamos · IpêMercado</title>
+  <meta name="description" content="A página que você tentou abrir não existe (ou sumiu). Volta pra vitrine?" />
+  <link rel="icon" type="image/png" href="design-system/assets/logo-preto.png" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    body.notfound-body { background: var(--ipe-yellow); color: var(--ink); }
+
+    .notfound {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 64px var(--pad-x);
+      position: relative;
+      text-align: center;
+    }
+
+    .notfound-num {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: clamp(120px, 28vw, 360px);
+      line-height: 0.85;
+      letter-spacing: -0.06em;
+      margin: 0;
+      color: var(--ink);
+      position: relative;
+    }
+
+    .notfound-num em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink-3);
+    }
+
+    .notfound-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .notfound-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -0.03em;
+      margin: 24px 0 16px;
+      max-width: 720px;
+    }
+
+    .notfound-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink-3);
+    }
+
+    .notfound-sub {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+      opacity: 0.8;
+      margin: 0 0 32px;
+      max-width: 480px;
+    }
+
+    .notfound-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .notfound-corner {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      opacity: 0.6;
+    }
+
+    .corner-tl { top: 24px; left: 24px; }
+    .corner-br { bottom: 24px; right: 24px; }
+  </style>
+</head>
+<body class="notfound-body">
+  <main class="notfound">
+    <span class="notfound-corner corner-tl">▶ ERRO 404 / NÃO ACHAMOS</span>
+
+    <h1 class="notfound-num">4<em>0</em>4</h1>
+
+    <span class="notfound-eyebrow">▶ a página sumiu</span>
+
+    <h2 class="notfound-title">
+      isso <em>aqui</em> não existe<br>(ou já não existe mais).
+    </h2>
+
+    <p class="notfound-sub">
+      Pode ter sido um link que mudou, um produto fora do ar, ou só um erro de digitação. Bora começar de novo?
+    </p>
+
+    <div class="notfound-actions">
+      <a class="btn btn-ink btn-lg" href="index.html">← Voltar pra home</a>
+      <a class="btn btn-lg" href="catalogo.html">Ver catálogo</a>
+    </div>
+
+    <span class="notfound-corner corner-br">IPÊMERCADO · BR · 🇧🇷</span>
+  </main>
+
+  <script src="js/polish.js"></script>
+</body>
+</html>

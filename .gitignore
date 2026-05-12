@@ -1,0 +1,34 @@
+# === Ferramentas de dev (não devem ir pro repositório) ===
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === Sistema operacional ===
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# === Logs / temp ===
+*.log
+*.tmp
+*.cache
+
+# === Node / pacotes (caso adicione no futuro) ===
+node_modules/
+package-lock.json
+yarn.lock
+
+# === Build / dist (caso adicione no futuro) ===
+dist/
+build/
+.parcel-cache/
+.next/
+
+# === Ambiente / segredos ===
+.env
+.env.local
+.env.*.local

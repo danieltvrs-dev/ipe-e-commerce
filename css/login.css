@@ -1,0 +1,349 @@
+/* IpêMercado, login page */
+
+.login-page {
+  background: var(--paper);
+}
+
+.login-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+  min-height: calc(100vh - 90px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* === LADO ESQUERDO (arte) === */
+.login-art {
+  background: var(--ipe-yellow);
+  border-right: 1.5px solid var(--ink);
+  padding: 64px var(--pad-x);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 100%;
+}
+
+.login-art::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.06;
+  top: -200px;
+  right: -150px;
+  pointer-events: none;
+}
+
+.login-art::after {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.04;
+  bottom: -100px;
+  left: -80px;
+  pointer-events: none;
+}
+
+.login-art-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  position: relative;
+  z-index: 2;
+}
+
+.login-art-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(56px, 9vw, 140px);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  margin: 32px 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.login-art-title .row {
+  display: block;
+  overflow: hidden;
+}
+
+.login-art-title .row > * {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: heroRise 900ms var(--ease-out) forwards;
+}
+
+.login-art-title .row:nth-child(1) > * { animation-delay: 100ms; }
+.login-art-title .row:nth-child(2) > * { animation-delay: 220ms; }
+
+/* Keyframe local (home.css não é carregado nesta página). */
+@keyframes heroRise { to { transform: translateY(0); } }
+
+/* Safety: se o usuário preferir menos motion, mostra texto sem animar. */
+@media (prefers-reduced-motion: reduce) {
+  .login-art-title .row > * {
+    transform: none;
+    animation: none;
+  }
+}
+
+.login-art-title em { color: var(--ink-3); }
+
+.login-art-msg {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--ink);
+  max-width: 460px;
+  margin: 0 0 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.login-art-msg em { color: var(--ink-3); }
+
+.login-art-stats {
+  display: flex;
+  gap: 48px;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+
+.login-art-stats > div {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding-left: 12px;
+  border-left: 4px solid var(--ink);
+}
+
+.login-art-stats .stat-green { border-left-color: var(--brasil-green); }
+.login-art-stats .stat-yellow { border-left-color: var(--brasil-yellow); }
+.login-art-stats .stat-blue { border-left-color: var(--brasil-blue); }
+
+.login-art-stats strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.login-art-stats span {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+.login-art-foot {
+  border-top: 1.5px solid var(--ink);
+  padding-top: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+/* === LADO DIREITO (form) === */
+.login-panel {
+  padding: 56px var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--paper);
+}
+
+.login-tabs {
+  display: flex;
+  margin-bottom: 32px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.login-tab {
+  flex: 1;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+.login-tab + .login-tab { border-left: 1.5px solid var(--ink); }
+
+.login-tab.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.login-tab:not(.is-active):hover { background: var(--ipe-yellow-soft); color: var(--ink); }
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 460px;
+  width: 100%;
+}
+
+.login-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 0 0 8px;
+}
+
+.login-title em { color: var(--ink-3); }
+
+.login-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 4px 0;
+  flex-wrap: wrap;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  appearance: none;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.checkbox input[type="checkbox"]:checked {
+  background: var(--ink);
+}
+
+.checkbox input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ipe-yellow);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.login-link {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.login-link:hover { color: var(--ipe-yellow-deep); }
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+.login-divider span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+
+.login-foot {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-3);
+  margin: 0;
+  text-align: center;
+}
+
+.login-disclaimer {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+  background: var(--paper-2);
+  padding: 12px 14px;
+  border: 1.5px solid var(--paper-line);
+  margin-top: 32px;
+  line-height: 1.5;
+  max-width: 460px;
+}
+
+.login-disclaimer .t-mono-label {
+  color: var(--ink);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 920px) {
+  .login-shell { grid-template-columns: 1fr; }
+  .login-art {
+    border-right: none;
+    border-bottom: 1.5px solid var(--ink);
+    padding: 40px var(--pad-x-mobile) 32px;
+  }
+  .login-art-msg { margin-bottom: 24px; }
+  .login-art-stats { gap: 24px; }
+  .login-panel { padding: 40px var(--pad-x-mobile); }
+}
+
+@media (max-width: 560px) {
+  .login-art-title { font-size: clamp(40px, 13vw, 80px); margin: 16px 0 16px; }
+  .login-art-msg { font-size: 17px; }
+}

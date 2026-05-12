@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo, IpêMercado</title>
+  <meta name="description" content="O catálogo completo do IpêMercado. Filtre por categoria, busque por nome, ordene por preço ou avaliação." />
+  <meta name="theme-color" content="#F5C518" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Catálogo completo, IpêMercado" />
+  <meta property="og:description" content="194 produtos em 24 categorias. Pra todo gosto, pra todo bolso." />
+  <meta property="og:image" content="design-system/assets/logo-preto.png" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" type="image/png" href="design-system/assets/logo-preto.png" />
+  <link rel="apple-touch-icon" href="design-system/assets/logo-preto.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/catalogo.css" />
+</head>
+<body>
+  <!-- LOADING SPLASH -->
+  <div class="splash" aria-hidden="true"><div class="splash-mark"><img src="design-system/assets/logo-preto.png" alt="" /></div></div>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span>FRETE GRÁTIS BR INTEIRO ACIMA DE R$ 79<span class="dot">●</span>14M+ PRODUTOS<span class="dot">●</span>VENDEDORES VERIFICADOS<span class="dot">●</span>12X SEM JUROS<span class="dot">●</span>FEITO NO BRASIL<span class="dot">●</span></span>
+      <span>FRETE GRÁTIS BR INTEIRO ACIMA DE R$ 79<span class="dot">●</span>14M+ PRODUTOS<span class="dot">●</span>VENDEDORES VERIFICADOS<span class="dot">●</span>12X SEM JUROS<span class="dot">●</span>FEITO NO BRASIL<span class="dot">●</span></span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <button class="icon-btn hamburger" id="btnMenu" aria-label="Abrir menu" aria-controls="menuDrawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <a class="nav-brand" href="index.html">
+      <img class="nav-brand-mark" src="design-system/assets/logo-preto.png" alt="" aria-hidden="true" />
+      <span>ipê·mercado</span>
+    </a>
+
+    <div class="nav-links">
+      <a class="nav-link" href="index.html">Início</a>
+      <a class="nav-link" href="catalogo.html">Catálogo</a>
+      <a class="nav-link" href="index.html#manifesto">Histórias</a>
+    </div>
+
+    <form class="nav-search" id="navSearchForm" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="navSearchInput" type="search" placeholder="Buscar no IpêMercado…" aria-label="Buscar" />
+    </form>
+
+    <div class="nav-actions">
+      <a class="icon-btn" href="conta.html" aria-label="Conta" title="Conta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a class="icon-btn" id="btnFav" href="favoritos.html" aria-label="Favoritos" title="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge-dot fav-badge" id="favBadge" hidden>0</span>
+      </a>
+      <a class="icon-btn" id="btnCart" href="carrinho.html" aria-label="Carrinho" title="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        <span class="badge-dot cart-badge" hidden>0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <section class="catalog-breadcrumb">
+    <nav class="breadcrumb" aria-label="Trilha">
+      <a href="index.html">Início</a>
+      <span class="sep">›</span>
+      <span aria-current="page">Catálogo</span>
+    </nav>
+  </section>
+
+  <!-- PAGE HERO -->
+  <section class="catalog-hero">
+    <div class="catalog-hero-inner">
+      <div class="catalog-hero-eyebrow">
+        <span class="t-mono-label-sharp">№ TUDO / 24 CATEGORIAS</span>
+      </div>
+      <h1 class="catalog-hero-title">
+        catálogo <em class="t-serif word-mark word-mark-blue">completo.</em>
+      </h1>
+      <p class="catalog-hero-sub" id="catalogTotal">produtos · pra todo gosto, pra todo bolso.</p>
+    </div>
+  </section>
+
+  <!-- FAIXA BR ENTRE HERO E SEARCH -->
+  <div class="br-stripe" aria-hidden="true">
+    <span class="br-stripe-green"></span>
+    <span class="br-stripe-yellow"></span>
+    <span class="br-stripe-blue"></span>
+  </div>
+
+  <!-- SEARCH BAR (compact, sticky-ish) -->
+  <section class="catalog-search-bar">
+    <div class="catalog-search-inner">
+      <form class="catalog-search-form" id="searchForm" role="search" autocomplete="off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="Buscar por nome, marca ou descrição…" aria-label="Buscar" />
+        <button type="button" class="search-clear" id="searchClear" hidden aria-label="Limpar">×</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <main class="catalog" id="catalog">
+    <!-- SIDEBAR (filtros) -->
+    <aside class="catalog-sidebar" id="catalogSidebar">
+      <div class="catalog-sidebar-block">
+        <h3 id="categorias">Categorias</h3>
+        <div class="cat-list" id="catFilters" role="tablist" aria-label="Filtrar por categoria"></div>
+      </div>
+
+      <div class="catalog-sidebar-block">
+        <h3>Preço</h3>
+        <div class="price-presets" id="pricePresets">
+          <button type="button" class="price-pill is-active" data-price="">Tudo</button>
+          <button type="button" class="price-pill" data-price="0-100">Até R$ 100</button>
+          <button type="button" class="price-pill" data-price="100-300">R$ 100–300</button>
+          <button type="button" class="price-pill" data-price="300-1000">R$ 300–1k</button>
+          <button type="button" class="price-pill" data-price="1000-">R$ 1k+</button>
+        </div>
+      </div>
+
+      <div class="catalog-sidebar-block">
+        <h3>Outros</h3>
+        <label class="checkbox">
+          <input type="checkbox" id="onlyDiscount" />
+          <span>Só com desconto</span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="onlyFreeShip" />
+          <span>Só com frete grátis</span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="onlyInStock" checked />
+          <span>Só em estoque</span>
+        </label>
+      </div>
+
+      <button class="btn btn-block" id="clearAll">Limpar filtros</button>
+    </aside>
+
+    <!-- MAIN -->
+    <section class="catalog-main">
+      <div class="catalog-toolbar">
+        <div class="results-meta" id="resultsMeta" aria-live="polite"></div>
+        <div class="sort-wrap">
+          <label class="t-mono-label" for="sortSelect">Ordenar</label>
+          <select class="sort-select" id="sortSelect" aria-label="Ordenar produtos">
+            <option value="default">Em alta</option>
+            <option value="rating">Melhor avaliação</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+            <option value="discount">Maior desconto</option>
+            <option value="title">Nome (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prods" id="productGrid" aria-busy="true"></div>
+
+      <div class="state-empty" id="stateEmpty" hidden>
+        <div class="state-num">№ 00</div>
+        <h3>nada por aqui.</h3>
+        <p>Não achamos produtos com esse filtro. Tenta outra busca ou afrouxa um filtro.</p>
+        <button class="btn" id="clearAllFromEmpty">Limpar filtros</button>
+      </div>
+
+      <div class="state-error" id="stateError" hidden>
+        <div class="state-num">№ ERR</div>
+        <h3>algo deu ruim do nosso lado.</h3>
+        <p>Não rolou carregar os produtos. Tenta de novo em uns instantes?</p>
+        <button class="btn btn-yellow" id="retryFetch">Tentar de novo</button>
+      </div>
+
+      <div class="catalog-loadmore" id="loadMoreWrap" hidden>
+        <button type="button" class="btn btn-yellow btn-lg" id="btnLoadMore">
+          Carregar mais <span id="loadMoreCount"></span>
+        </button>
+        <div class="catalog-loadmore-meta" id="loadMoreMeta"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <span class="t-mono-label-sharp">▶ NEWSLETTER</span>
+        <h3>Receba os <em>achadinhos</em> antes de todo mundo.</h3>
+        <p>Drops, cupons e curadoria semanal. Sem spam, prometo.</p>
+      </div>
+      <form class="newsletter-form" data-newsletter>
+        <input type="email" placeholder="seu@email.com" aria-label="Seu e-mail" required />
+        <button type="submit">Quero entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="br-stripe br-stripe-thick" aria-hidden="true">
+    <span class="br-stripe-green"></span>
+    <span class="br-stripe-yellow"></span>
+    <span class="br-stripe-blue"></span>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-mega">ipê<em>·mercado</em></div>
+      <div class="foot-bottom">
+        <span>© 2026 IpêMercado · feito por <h3>Daniel Tavares</h3></span>
+        <span>projeto pessoal sem fins lucrativos · dados via dummyjson.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTTOM NAV (mobile) -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V11z"/></svg><span>Início</span></a>
+    <a href="catalogo.html" class="is-active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar</span></a>
+    <a href="catalogo.html#categorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Categorias</span></a>
+    <a href="carrinho.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span>Carrinho</span><span class="badge-dot cart-badge" hidden>0</span></a>
+    <a href="conta.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span>Conta</span></a>
+  </nav>
+
+  <!-- SCRIM -->
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <!-- MENU DRAWER -->
+  <aside class="menu-drawer" id="menuDrawer" aria-hidden="true" aria-label="Menu">
+    <div class="menu-drawer-head">
+      <a class="nav-brand" href="index.html">
+        <img class="nav-brand-mark" src="design-system/assets/logo-preto.png" alt="" aria-hidden="true" />
+        <span>ipê·mercado</span>
+      </a>
+      <button class="icon-btn" id="btnMenuClose" aria-label="Fechar menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="menu-drawer-body">
+      <a href="index.html">Início</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="index.html#manifesto">Histórias</a>
+      <div class="menu-section">Sua conta</div>
+      <a href="login.html">Entrar / Cadastrar</a>
+      <a href="carrinho.html">Carrinho</a>
+      <div class="menu-section">Ajuda</div>
+      <a href="#">Frete e prazos</a>
+      <a href="#">Trocas e devoluções</a>
+      <a href="#">Fale com a gente</a>
+    </div>
+    <div class="menu-drawer-foot">
+      <span class="t-mono-label">FEITO COM ❤ NO BRASIL 🇧🇷</span>
+    </div>
+  </aside>
+
+  <!-- CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrinho">
+    <div class="cart-drawer-head">
+      <div>
+        <h3>Seu carrinho</h3>
+        <span class="count" id="cartDrawerCount">0 itens</span>
+      </div>
+      <div class="cart-drawer-head-actions">
+        <a class="cart-drawer-fullpage" href="carrinho.html">ver completo →</a>
+        <button class="icon-btn" id="btnCartClose" aria-label="Fechar carrinho">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+    <div class="cart-drawer-foot" id="cartDrawerFoot" hidden>
+      <div class="cart-total">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-value" id="cartDrawerTotal">R$ 0,00</span>
+      </div>
+      <a class="btn btn-yellow btn-block btn-lg" href="carrinho.html">Finalizar compra</a>
+      <button type="button" class="btn btn-block" id="btnCartContinue">Continuar comprando</button>
+    </div>
+  </aside>
+
+  <!-- TOAST REGION -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/api.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/catalog-page.js"></script>
+  <script src="js/polish.js"></script>
+</body>
+</html>

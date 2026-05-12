@@ -1,0 +1,26 @@
+{
+  "name": "IpêMercado",
+  "short_name": "IpêMercado",
+  "description": "Marketplace generalista brasileiro. Tudo o que o Brasil quer comprar, em um lugar só.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFFCF5",
+  "theme_color": "#F5C518",
+  "lang": "pt-BR",
+  "orientation": "portrait",
+  "categories": ["shopping", "marketplace", "lifestyle"],
+  "icons": [
+    {
+      "src": "design-system/assets/logo-preto.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "design-system/assets/logo-preto.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

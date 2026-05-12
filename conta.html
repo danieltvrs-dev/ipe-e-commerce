@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minha conta, IpêMercado</title>
+  <meta name="theme-color" content="#F5C518" />
+  <meta property="og:title" content="Minha conta, IpêMercado" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" type="image/png" href="design-system/assets/logo-preto.png" />
+  <link rel="apple-touch-icon" href="design-system/assets/logo-preto.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/conta.css" />
+</head>
+<body>
+  <!-- LOADING SPLASH -->
+  <div class="splash" aria-hidden="true"><div class="splash-mark"><img src="design-system/assets/logo-preto.png" alt="" /></div></div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span>SUA CONTA · SEUS PEDIDOS · SEUS ACHADINHOS<span class="dot">●</span>FEITO COM AMOR NO BR<span class="dot">●</span>SUA CONTA · SEUS PEDIDOS · SEUS ACHADINHOS<span class="dot">●</span>FEITO COM AMOR NO BR<span class="dot">●</span></span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-brand-mark" src="design-system/assets/logo-preto.png" alt="" aria-hidden="true" />
+      <span>ipê·mercado</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="catalogo.html">Catálogo</a>
+      <a class="nav-link" href="pedidos.html">Pedidos</a>
+    </div>
+    <div class="nav-actions">
+      <a class="icon-btn" href="favoritos.html" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </a>
+      <a class="icon-btn" href="carrinho.html" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        <span class="badge-dot cart-badge" hidden>0</span>
+      </a>
+    </div>
+  </nav>
+
+  <section class="conta-breadcrumb">
+    <nav class="breadcrumb" aria-label="Trilha">
+      <a href="index.html">Início</a>
+      <span class="sep">›</span>
+      <span aria-current="page">Minha conta</span>
+    </nav>
+  </section>
+
+  <!-- HERO: avatar + saudação + stats -->
+  <section class="conta-hero">
+    <div class="conta-hero-inner">
+      <div class="conta-profile">
+        <div class="conta-avatar" id="contaAvatar" aria-hidden="true"></div>
+        <div class="conta-profile-info">
+          <span class="t-mono-label-sharp">▶ № 06 / SUA CONTA</span>
+          <h1 class="conta-name" id="contaName"></h1>
+          <p class="conta-email" id="contaEmail"></p>
+        </div>
+      </div>
+
+      <div class="conta-stats">
+        <a class="conta-stat" href="pedidos.html">
+          <span class="t-mono-label">PEDIDOS</span>
+          <strong id="ctaStatOrders">0</strong>
+          <span class="conta-stat-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="conta-stat" href="favoritos.html">
+          <span class="t-mono-label">FAVORITOS</span>
+          <strong id="ctaStatFavs">0</strong>
+          <span class="conta-stat-arrow" aria-hidden="true">→</span>
+        </a>
+        <div class="conta-stat conta-stat-static">
+          <span class="t-mono-label">GASTO TOTAL</span>
+          <strong id="ctaStatSpent">R$ 0</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="br-stripe" aria-hidden="true">
+    <span class="br-stripe-green"></span>
+    <span class="br-stripe-yellow"></span>
+    <span class="br-stripe-blue"></span>
+  </div>
+
+  <!-- AÇÕES: grid de cards -->
+  <main class="conta-page">
+    <div class="conta-section-head">
+      <span class="t-mono-label-sharp">▶ TUDO O QUE VOCÊ PODE FAZER</span>
+      <h2 class="conta-section-title">explorar <em class="t-serif">a casa.</em></h2>
+    </div>
+
+    <div class="conta-actions">
+
+      <a class="action-card action-card-yellow" href="pedidos.html">
+        <div class="action-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14"/><path d="M3 6l4-3h10l4 3"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+        </div>
+        <div class="action-card-body">
+          <h3>Meus pedidos</h3>
+          <p>Acompanhe o status, baixe nota, peça de novo.</p>
+        </div>
+        <span class="action-card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="action-card" href="favoritos.html">
+        <div class="action-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="action-card-body">
+          <h3>Meus favoritos</h3>
+          <p>O que você salvou pra comprar depois.</p>
+        </div>
+        <span class="action-card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="action-card" href="carrinho.html">
+        <div class="action-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        </div>
+        <div class="action-card-body">
+          <h3>Carrinho</h3>
+          <p>Continue a compra que você deixou pela metade.</p>
+        </div>
+        <span class="action-card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="action-card" href="#" data-stub="enderecos">
+        <div class="action-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="3"/></svg>
+        </div>
+        <div class="action-card-body">
+          <h3>Endereços</h3>
+          <p>Onde a gente entrega, casa, trabalho, na vó.</p>
+        </div>
+        <span class="action-card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="action-card" href="#" data-stub="pagamento">
+        <div class="action-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14"/><line x1="2" y1="11" x2="22" y2="11"/><line x1="6" y1="16" x2="10" y2="16"/></svg>
+        </div>
+        <div class="action-card-body">
+          <h3>Pagamento</h3>
+          <p>Cartões salvos, PIX, boleto, tudo num lugar.</p>
+        </div>
+        <span class="action-card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="action-card" href="#" data-stub="ajuda">
+        <div class="action-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><line x1="12" y1="17" x2="12" y2="17.5"/></svg>
+        </div>
+        <div class="action-card-body">
+          <h3>Ajuda</h3>
+          <p>Fala com a gente: WhatsApp, e-mail ou central.</p>
+        </div>
+        <span class="action-card-arrow" aria-hidden="true">→</span>
+      </a>
+
+    </div>
+
+    <!-- Sign out -->
+    <div class="conta-signout">
+      <div class="conta-signout-text">
+        <span class="t-mono-label">SESSÃO ATIVA</span>
+        <p>Você tá logado desde <strong id="loggedSince"></strong>.</p>
+      </div>
+      <button type="button" class="btn btn-lg" id="btnLogout">Sair da conta</button>
+    </div>
+
+  </main>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <span class="t-mono-label-sharp">▶ NEWSLETTER</span>
+        <h3>Receba os <em>achadinhos</em> antes de todo mundo.</h3>
+        <p>Drops, cupons e curadoria semanal. Sem spam, prometo.</p>
+      </div>
+      <form class="newsletter-form" data-newsletter>
+        <input type="email" placeholder="seu@email.com" aria-label="Seu e-mail" required />
+        <button type="submit">Quero entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="br-stripe br-stripe-thick" aria-hidden="true">
+    <span class="br-stripe-green"></span>
+    <span class="br-stripe-yellow"></span>
+    <span class="br-stripe-blue"></span>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-mega">ipê<em>·mercado</em></div>
+      <div class="foot-bottom">
+        <span>© 2026 IpêMercado · feito por <h3>Daniel Tavares</h3></span>
+        <span>projeto pessoal sem fins lucrativos · dados via dummyjson.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V11z"/></svg><span>Início</span></a>
+    <a href="catalogo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar</span></a>
+    <a href="carrinho.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span>Carrinho</span><span class="badge-dot cart-badge" hidden>0</span></a>
+    <a href="favoritos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Favoritos</span></a>
+    <a href="conta.html" class="is-active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span>Conta</span></a>
+  </nav>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/conta-page.js"></script>
+  <script src="js/polish.js"></script>
+</body>
+</html>

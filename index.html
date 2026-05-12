@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F5C518" />
+  <title>IpêMercado | o jeitinho brasileiro</title>
+  <meta name="description" content="Marketplace generalista brasileiro. Tudo o que o Brasil quer comprar, em um lugar só. 194 produtos · 24 categorias · frete grátis acima de R$ 79." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="IpêMercado, tudo o que o Brasil quer comprar" />
+  <meta property="og:description" content="Marketplace generalista brasileiro. Frete grátis pro BR inteiro acima de R$ 79." />
+  <meta property="og:image" content="design-system/assets/logo-preto.png" />
+  <meta property="og:site_name" content="IpêMercado" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IpêMercado, tudo o que o Brasil quer comprar" />
+  <meta name="twitter:description" content="Marketplace generalista brasileiro. 194 produtos · 24 categorias · frete grátis." />
+  <meta name="twitter:image" content="design-system/assets/logo-preto.png" />
+
+  <link rel="icon" type="image/png" href="design-system/assets/logo-preto.png" />
+  <link rel="apple-touch-icon" href="design-system/assets/logo-preto.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <!-- LOADING SPLASH (some quando fonts carregam) -->
+  <div class="splash" aria-hidden="true">
+    <div class="splash-mark">
+      <img src="design-system/assets/logo-preto.png" alt="" />
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span>FRETE GRÁTIS BR INTEIRO ACIMA DE R$ 79<span class="dot">●</span>14M+ PRODUTOS<span class="dot">●</span>VENDEDORES VERIFICADOS<span class="dot">●</span>12X SEM JUROS<span class="dot">●</span>ACHE O QUE NINGUÉM ACHA<span class="dot">●</span>FEITO NO BRASIL<span class="dot">●</span></span>
+      <span>FRETE GRÁTIS BR INTEIRO ACIMA DE R$ 79<span class="dot">●</span>14M+ PRODUTOS<span class="dot">●</span>VENDEDORES VERIFICADOS<span class="dot">●</span>12X SEM JUROS<span class="dot">●</span>ACHE O QUE NINGUÉM ACHA<span class="dot">●</span>FEITO NO BRASIL<span class="dot">●</span></span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <button class="icon-btn hamburger" id="btnMenu" aria-label="Abrir menu" aria-controls="menuDrawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <a class="nav-brand" href="index.html">
+      <img class="nav-brand-mark" src="design-system/assets/logo-preto.png" alt="" aria-hidden="true" />
+      <span>ipê·mercado</span>
+    </a>
+
+    <div class="nav-links">
+      <a class="nav-link" href="catalogo.html">Catálogo</a>
+      <a class="nav-link" href="#momentos">Momentos</a>
+      <a class="nav-link" href="#historias">Histórias</a>
+    </div>
+
+    <!-- Sticky compact search (revealed when scrolled past hero) -->
+    <form class="nav-search" id="navSearchForm" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="navSearchInput" type="search" placeholder="Buscar no IpêMercado…" aria-label="Buscar" />
+    </form>
+
+    <div class="nav-actions">
+      <a class="icon-btn" href="conta.html" aria-label="Conta" title="Conta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a class="icon-btn" id="btnFav" href="favoritos.html" aria-label="Favoritos" title="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge-dot fav-badge" id="favBadge" hidden>0</span>
+      </a>
+      <a class="icon-btn" id="btnCart" href="carrinho.html" aria-label="Carrinho" title="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        <span class="badge-dot cart-badge" hidden>0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SLIDER (4 slides animados) -->
+  <section class="hero-slider" id="heroSlider" aria-roledescription="carousel" aria-label="Destaques do IpêMercado">
+    <div class="hero-slides-stack">
+
+      <!-- SLIDE 1, BRASIL · CATÁLOGO COMPLETO (amarelo) -->
+      <article class="hero-slide hero-slide-yellow is-active" role="group" aria-roledescription="slide" aria-label="1 de 4">
+        <div class="hero-slide-inner">
+          <div class="hero-slide-eyebrow">
+            <span class="pulse" aria-hidden="true"></span>
+            <span class="t-mono-label-sharp">№ 01/04 · CATÁLOGO COMPLETO</span>
+          </div>
+          <h2 class="hero-slide-title">
+            <span class="row"><span>tudo o que</span></span>
+            <span class="row"><span>o <span class="word-mark word-mark-green">brasil</span> quer</span></span>
+            <span class="row"><span><span class="word-mark word-mark-blue ital">comprar.</span></span></span>
+          </h2>
+          <p class="hero-slide-sub">
+            <span id="metaProducts" class="counter" data-target="194" data-suffix="+">194+</span> produtos · <span class="counter" data-target="24">24</span> categorias · pra todo gosto, pra todo bolso.
+          </p>
+          <a class="btn btn-ink btn-lg hero-slide-cta" href="catalogo.html">Ver catálogo →</a>
+        </div>
+      </article>
+
+      <!-- SLIDE 2, TECNOLOGIA (preto + amarelo) -->
+      <article class="hero-slide hero-slide-ink" role="group" aria-roledescription="slide" aria-label="2 de 4" aria-hidden="true">
+        <div class="hero-slide-inner">
+          <div class="hero-slide-eyebrow">
+            <span class="pulse" aria-hidden="true"></span>
+            <span class="t-mono-label-sharp" style="color: var(--ipe-yellow)">№ 02/04 · TECNOLOGIA</span>
+          </div>
+          <h2 class="hero-slide-title">
+            <span class="row"><span>o último</span></span>
+            <span class="row"><span><span class="ital">lançamento,</span></span></span>
+            <span class="row"><span><span class="word-mark word-mark-yellow">na sua mão.</span></span></span>
+          </h2>
+          <p class="hero-slide-sub">smartphones, notebooks, tablets, sempre em <strong>12x sem juros</strong>.</p>
+          <a class="btn btn-yellow btn-lg hero-slide-cta" href="catalogo.html?cat=smartphones">Ver tecnologia →</a>
+        </div>
+      </article>
+
+      <!-- SLIDE 3, FRETE GRÁTIS (verde) -->
+      <article class="hero-slide hero-slide-green" role="group" aria-roledescription="slide" aria-label="3 de 4" aria-hidden="true">
+        <div class="hero-slide-inner">
+          <div class="hero-slide-eyebrow">
+            <span class="pulse" aria-hidden="true"></span>
+            <span class="t-mono-label-sharp" style="color: var(--ipe-yellow)">№ 03/04 · ENTREGA</span>
+          </div>
+          <h2 class="hero-slide-title">
+            <span class="row"><span>frete grátis</span></span>
+            <span class="row"><span>pro <span class="word-mark word-mark-yellow">brasil</span></span></span>
+            <span class="row"><span><span class="ital">inteiro.</span></span></span>
+          </h2>
+          <p class="hero-slide-sub">acima de R$ 79 · 2 a 5 dias úteis · entregamos nos <strong>27 estados</strong>.</p>
+          <a class="btn btn-yellow btn-lg hero-slide-cta" href="catalogo.html?freeship=1">Ver com frete grátis →</a>
+        </div>
+      </article>
+
+      <!-- SLIDE 4, ACHADINHOS (azul) -->
+      <article class="hero-slide hero-slide-blue" role="group" aria-roledescription="slide" aria-label="4 de 4" aria-hidden="true">
+        <div class="hero-slide-inner">
+          <div class="hero-slide-eyebrow">
+            <span class="pulse" aria-hidden="true"></span>
+            <span class="t-mono-label-sharp" style="color: var(--ipe-yellow)">№ 04/04 · ACHADINHOS</span>
+          </div>
+          <h2 class="hero-slide-title">
+            <span class="row"><span>tem coisa</span></span>
+            <span class="row"><span>boa por menos</span></span>
+            <span class="row"><span><span class="word-mark word-mark-yellow">de R$ 100.</span></span></span>
+          </h2>
+          <p class="hero-slide-sub">a curadoria de achadinhos do brasil. coisas <em class="t-serif">pequenas,</em> alegrias <strong>grandes</strong>.</p>
+          <a class="btn btn-yellow btn-lg hero-slide-cta" href="catalogo.html?price=0-100">Ver achadinhos →</a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Controls bar -->
+    <div class="hero-controls-bar">
+      <div class="hero-counter" aria-hidden="true">
+        <span id="heroIdx">01</span><span class="hero-counter-sep">/</span><span id="heroTotal">04</span>
+      </div>
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Navegação dos slides">
+        <button class="hero-dot is-active is-progress" data-idx="0" aria-label="Slide 1: Catálogo completo"></button>
+        <button class="hero-dot" data-idx="1" aria-label="Slide 2: Tecnologia"></button>
+        <button class="hero-dot" data-idx="2" aria-label="Slide 3: Frete grátis"></button>
+        <button class="hero-dot" data-idx="3" aria-label="Slide 4: Achadinhos"></button>
+      </div>
+      <div class="hero-arrows">
+        <button class="hero-arrow" id="heroPrev" aria-label="Slide anterior" type="button">←</button>
+        <button class="hero-arrow" id="heroNext" aria-label="Próximo slide" type="button">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAGLINE STRIP, versão pequena do antigo headline -->
+  <div class="hero-tagline">
+    <div class="hero-tagline-inner">
+      <span class="hero-tagline-eyebrow">▶ NOSSO LEMA</span>
+      <p class="hero-tagline-text">
+        tudo o que o <span class="word-mark word-mark-green">brasil</span> quer <span class="word-mark word-mark-blue">comprar,</span> em um lugar só.
+      </p>
+    </div>
+  </div>
+
+  <!-- MEGA SEARCH (agora standalone, fora do hero) -->
+  <section class="mega-search">
+    <div class="mega-search-inner">
+      <div class="mega-search-label">
+        <span>&gt; BUSCA · O QUE VOCÊ QUER ACHAR HOJE?</span>
+        <span class="hide-mobile">↵ ENTER PARA BUSCAR</span>
+      </div>
+      <form class="mega-search-input" id="searchForm" autocomplete="off" role="search">
+        <span class="caret" aria-hidden="true"></span>
+        <input id="searchInput" name="q" placeholder="cafeteira italiana 6 xícaras" aria-label="Buscar produtos" aria-autocomplete="list" aria-controls="searchDropdown" />
+        <button type="button" class="search-clear" id="searchClear" hidden aria-label="Limpar busca">×</button>
+      </form>
+
+      <!-- Autocomplete dropdown, mostra categorias + produtos enquanto o usuário digita -->
+      <div class="search-dropdown" id="searchDropdown" role="listbox" hidden></div>
+
+      <div class="mega-search-suggest" id="searchSuggest">
+        <button type="button" data-q="smartphones">smartphones</button>
+        <button type="button" data-q="laptops">notebooks</button>
+        <button type="button" data-q="beauty">beleza</button>
+        <button type="button" data-q="furniture">móveis</button>
+        <button type="button" data-q="fragrances">perfumes</button>
+        <button type="button" data-q="womens-bags">bolsas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY MARQUEE -->
+  <div class="cat-marquee" aria-hidden="true">
+    <div class="marquee">
+      <span>moda<span class="star"> ★ </span>casa<span class="star"> ★ </span><em>tecnologia</em><span class="star"> ★ </span>beleza<span class="star"> ★ </span>esportes<span class="star"> ★ </span><em>livros</em><span class="star"> ★ </span>brinquedos<span class="star"> ★ </span>mercado<span class="star"> ★ </span><em>achadinhos</em><span class="star"> ★ </span></span>
+      <span>moda<span class="star"> ★ </span>casa<span class="star"> ★ </span><em>tecnologia</em><span class="star"> ★ </span>beleza<span class="star"> ★ </span>esportes<span class="star"> ★ </span><em>livros</em><span class="star"> ★ </span>brinquedos<span class="star"> ★ </span>mercado<span class="star"> ★ </span><em>achadinhos</em><span class="star"> ★ </span></span>
+    </div>
+  </div>
+
+  <!-- RIBBONS, pra você (estilo Mercado Livre, mas brutalista IpêMercado) -->
+  <section class="ribbons" id="ribbonsSection" aria-label="Pra você">
+    <div class="ribbons-head">
+      <span class="t-mono-label-sharp">▶ PRA VOCÊ</span>
+      <span class="ribbons-hint hide-mobile">↔ ARRASTE PARA OS LADOS</span>
+    </div>
+    <div class="ribbons-inner" id="ribbonsTrack">
+
+      <!-- VISTO RECENTEMENTE (dinâmico, escondido se não houver) -->
+      <article class="ribbon-card ribbon-card-product" id="ribbonRecent" hidden>
+        <h3 class="ribbon-card-title">Visto recentemente</h3>
+        <a class="ribbon-card-body" id="ribbonRecentLink" href="#">
+          <div class="ribbon-card-img"><img id="ribbonRecentImg" alt="" loading="lazy" /></div>
+          <div class="ribbon-card-info">
+            <p class="ribbon-card-name" id="ribbonRecentName"></p>
+            <p class="ribbon-card-price"><span id="ribbonRecentPrice"></span></p>
+          </div>
+        </a>
+      </article>
+
+      <!-- CONTINUE COMPRANDO (se houver itens no carrinho) -->
+      <article class="ribbon-card ribbon-card-product" id="ribbonCart" hidden>
+        <h3 class="ribbon-card-title">Continue comprando</h3>
+        <div class="ribbon-card-body">
+          <div class="ribbon-card-img"><img id="ribbonCartImg" alt="" loading="lazy" /></div>
+          <div class="ribbon-card-info">
+            <p class="ribbon-card-name" id="ribbonCartName"></p>
+            <p class="ribbon-card-meta" id="ribbonCartMeta"></p>
+          </div>
+        </div>
+        <a class="ribbon-card-cta" href="carrinho.html">Ir para o carrinho →</a>
+      </article>
+
+      <!-- EM ALTA AGORA (top-rated com desconto) -->
+      <article class="ribbon-card ribbon-card-product" id="ribbonHot" hidden>
+        <h3 class="ribbon-card-title">Em alta agora</h3>
+        <a class="ribbon-card-body" id="ribbonHotLink" href="#">
+          <div class="ribbon-card-img"><img id="ribbonHotImg" alt="" loading="lazy" /></div>
+          <div class="ribbon-card-info">
+            <p class="ribbon-card-name" id="ribbonHotName"></p>
+            <p class="ribbon-card-price">
+              <small id="ribbonHotPriceOld"></small>
+              <span id="ribbonHotPrice"></span>
+              <em class="ribbon-card-discount" id="ribbonHotDiscount"></em>
+            </p>
+          </div>
+        </a>
+      </article>
+
+      <!-- CUPOM (estática) -->
+      <article class="ribbon-card ribbon-card-coupon">
+        <h3 class="ribbon-card-title">Cupom novo</h3>
+        <div class="ribbon-card-body">
+          <span class="ribbon-coupon-pct">10%<small>off</small></span>
+          <p class="ribbon-coupon-msg">no seu primeiro pedido</p>
+          <code class="ribbon-coupon-code">IPE10</code>
+        </div>
+        <a class="ribbon-card-cta" href="catalogo.html">Usar agora →</a>
+      </article>
+
+      <!-- FRETE GRÁTIS (estática, verde) -->
+      <article class="ribbon-card ribbon-card-shipping">
+        <h3 class="ribbon-card-title">Frete grátis</h3>
+        <div class="ribbon-card-body">
+          <svg class="ribbon-shipping-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7v-6z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <p class="ribbon-shipping-msg">acima de <strong>R$ 79</strong><br>pro Brasil <em class="t-serif">inteiro.</em></p>
+        </div>
+        <a class="ribbon-card-cta" href="catalogo.html?freeship=1">Ver com frete grátis →</a>
+      </article>
+
+      <!-- PAGAMENTO (estática, azul) -->
+      <article class="ribbon-card ribbon-card-payment">
+        <h3 class="ribbon-card-title">Como você paga</h3>
+        <div class="ribbon-card-body">
+          <div class="ribbon-payment-pills">
+            <span class="ribbon-payment-pill">PIX</span>
+            <span class="ribbon-payment-pill">12x</span>
+            <span class="ribbon-payment-pill">CARTÃO</span>
+            <span class="ribbon-payment-pill">BOLETO</span>
+          </div>
+          <p class="ribbon-payment-msg">Pague <strong>sem juros</strong> e sem complicação.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- MOMENTOS EDITORIAIS, curadoria com cara de revista -->
+  <section class="sect moments-sect" id="momentos">
+    <div class="sect-head">
+      <div>
+        <div class="sect-num">№ 02 / MOMENTOS</div>
+        <h2 class="sect-title">comprar pode ser <em>uma história.</em></h2>
+      </div>
+      <a class="sect-action" href="catalogo.html">ver todos →</a>
+    </div>
+
+    <div class="moments">
+
+      <!-- M-1: Cafeteira/Kitchen (foto real), yellow -->
+      <a class="mom m-1" href="catalogo.html?cat=kitchen-accessories" data-mom-cat="kitchen-accessories">
+        <span class="mom-num">№ 01</span>
+        <div class="mom-product" aria-hidden="true">
+          <img class="mom-img" alt="" loading="lazy" />
+          <span class="mom-product-tag" hidden></span>
+        </div>
+        <div class="mom-meta">
+          <span class="mom-cat">Editorial · Casa</span>
+          <h3 class="mom-title">manhãs lentas:<br>cafeteiras pra desacelerar</h3>
+        </div>
+      </a>
+
+      <!-- M-2: Tênis (foto real), pink -->
+      <a class="mom m-2" href="catalogo.html?cat=mens-shoes" data-mom-cat="mens-shoes">
+        <span class="mom-num">№ 02</span>
+        <div class="mom-product" aria-hidden="true">
+          <img class="mom-img" alt="" loading="lazy" />
+          <span class="mom-product-tag" hidden></span>
+        </div>
+        <div class="mom-meta">
+          <span class="mom-cat">Drop · Esporte</span>
+          <h3 class="mom-title">tênis pro asfalto,<br>cravados em laboratório</h3>
+        </div>
+      </a>
+
+      <!-- M-3: Liquida, sem ícone (card pequeno, só tipografia) -->
+      <a class="mom m-3" href="catalogo.html?price=0-100&discount=1">
+        <span class="mom-num">№ 03</span>
+        <div class="mom-discount-pct" aria-hidden="true">−50<small>%</small></div>
+        <div class="mom-meta">
+          <span class="mom-cat">Liquida · até 50% off</span>
+          <h3 class="mom-title">o saldão da semana</h3>
+        </div>
+      </a>
+
+      <!-- M-4: Beleza (foto real), paper -->
+      <a class="mom m-4" href="catalogo.html?cat=skin-care" data-mom-cat="skin-care">
+        <span class="mom-num">№ 04</span>
+        <div class="mom-product" aria-hidden="true">
+          <img class="mom-img" alt="" loading="lazy" />
+          <span class="mom-product-tag" hidden></span>
+        </div>
+        <div class="mom-meta">
+          <span class="mom-cat">Beleza · Tropical</span>
+          <h3 class="mom-title">marcas brasileiras<br>de cuidado natural</h3>
+        </div>
+      </a>
+
+      <!-- M-5: Smartphone (foto real), blue -->
+      <a class="mom m-5" href="catalogo.html?cat=smartphones" data-mom-cat="smartphones">
+        <span class="mom-num">№ 05</span>
+        <div class="mom-product" aria-hidden="true">
+          <img class="mom-img" alt="" loading="lazy" />
+          <span class="mom-product-tag" hidden></span>
+        </div>
+        <div class="mom-meta">
+          <span class="mom-cat">Tech · Lançamento</span>
+          <h3 class="mom-title">o último smartphone<br>da safra '25</h3>
+        </div>
+      </a>
+
+      <!-- M-6: Perfume (foto real), green -->
+      <a class="mom m-6" href="catalogo.html?cat=fragrances" data-mom-cat="fragrances">
+        <span class="mom-num">№ 06</span>
+        <div class="mom-product" aria-hidden="true">
+          <img class="mom-img" alt="" loading="lazy" />
+          <span class="mom-product-tag" hidden></span>
+        </div>
+        <div class="mom-meta">
+          <span class="mom-cat">Curadoria · Aroma</span>
+          <h3 class="mom-title">perfumes pra<br>cada hora do dia</h3>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- DESTAQUES -->
+  <section class="sect" id="produtos">
+    <div class="sect-head">
+      <div>
+        <div class="sect-num" id="categorias">№ 01 / DESTAQUES</div>
+        <h2 class="sect-title">os <em>mais bem-avaliados</em> da casa.</h2>
+      </div>
+      <a class="sect-action" href="catalogo.html">Ver catálogo →</a>
+    </div>
+
+    <div class="prods" id="productGrid" aria-busy="true"></div>
+
+    <div class="state-error" id="stateError" hidden>
+      <div class="state-num">№ ERR</div>
+      <h3>algo deu ruim do nosso lado.</h3>
+      <p>Não rolou carregar os produtos. Tenta de novo em uns instantes?</p>
+      <button class="btn btn-yellow" id="retryFetch">Tentar de novo</button>
+    </div>
+
+    <!-- CTA pro catálogo -->
+    <a class="catalog-cta" href="catalogo.html" id="catalogCta">
+      <div class="catalog-cta-text">
+        <span class="t-mono-label-sharp">EXPLORE TUDO</span>
+        <strong>tem mais <span id="catalogCtaCount"></span> produtos no catálogo</strong>
+      </div>
+      <span class="catalog-cta-arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <!-- STORIES WRAPPED DECK, cards 9:16 estilo Spotify Wrapped, alta viralidade -->
+  <section class="stories-wrap" id="historias">
+    <div class="stories-head">
+      <div>
+        <div class="sect-num">№ 03 / DESCOBERTA</div>
+        <h2>o que está <em>rolando</em><br>nas suas categorias.</h2>
+      </div>
+      <a class="stories-action" href="catalogo.html">play tudo ▶</a>
+    </div>
+
+    <div class="stories">
+      <a class="story story-yellow" href="catalogo.html?cat=furniture">
+        <div class="story-content">
+          <div>
+            <div class="story-eyebrow">capítulo 01 · pra você</div>
+            <div class="story-num">+312%</div>
+          </div>
+          <div>
+            <h3 class="story-title">objetos vintage<br>voltaram a ser <em>cool.</em></h3>
+            <div class="story-cta">explorar →</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="story story-pink" href="catalogo.html?price=0-100">
+        <div class="story-content">
+          <div>
+            <div class="story-eyebrow">capítulo 02 · achadinho</div>
+            <div class="story-num">R$ 19</div>
+          </div>
+          <div>
+            <h3 class="story-title">tem coisa boa<br>por menos de R$ 19.</h3>
+            <div class="story-cta">ver lista →</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="story story-paper" href="catalogo.html">
+        <div class="story-content">
+          <div>
+            <div class="story-eyebrow">capítulo 03 · brasil</div>
+            <div class="story-num">100%<br>BR</div>
+          </div>
+          <div>
+            <h3 class="story-title">marcas que você precisa <em>conhecer.</em></h3>
+            <div class="story-cta">ver lista →</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="story story-blue" href="catalogo.html?discount=1">
+        <div class="story-content">
+          <div>
+            <div class="story-eyebrow">capítulo 04 · drop</div>
+            <div class="story-num">48h</div>
+          </div>
+          <div>
+            <h3 class="story-title">desaparece em<br>48 horas.</h3>
+            <div class="story-cta">já vou →</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- TRUST PANEL, 4 células de confiança com hover amarelo -->
+  <section class="trust" aria-label="Por que comprar no IpêMercado">
+    <div class="trust-cell">
+      <div class="trust-num">№ 01</div>
+      <div class="trust-icon" aria-hidden="true">✓</div>
+      <h4>vendedor verificado</h4>
+      <p>Cada vendedor passa por checagem de CNPJ, endereço e histórico antes de entrar.</p>
+    </div>
+    <div class="trust-cell">
+      <div class="trust-num">№ 02</div>
+      <div class="trust-icon" aria-hidden="true">⛨</div>
+      <h4>compra protegida</h4>
+      <p>Se algo der ruim, a gente devolve seu dinheiro. Sem rolê, sem complicação.</p>
+    </div>
+    <div class="trust-cell">
+      <div class="trust-num">№ 03</div>
+      <div class="trust-icon" aria-hidden="true">⏵</div>
+      <h4>chega rápido</h4>
+      <p>2 a 5 dias úteis em qualquer canto do Brasil. Frete grátis acima de R$ 79.</p>
+    </div>
+    <div class="trust-cell">
+      <div class="trust-num">№ 04</div>
+      <div class="trust-icon" aria-hidden="true">☎</div>
+      <h4>SAC humano</h4>
+      <p>Atendimento por gente de verdade, em português, sem robô. WhatsApp incluído.</p>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="manifesto">
+    <div class="manifesto-inner">
+      <div class="sect-num">№ 02 / MANIFESTO</div>
+      <h2>
+        a gente acredita que <em>comprar online</em> não precisa ser frio. precisa ter <span class="yhl-yellow">jeitinho.</span> ter <span class="yhl-green">calor.</span> ter <em>história</em> <span class="yhl-blue">brasileira.</span>
+      </h2>
+    </div>
+  </section>
+
+  <!-- SELLER CTA, banner "venda no IpêMercado" pré-footer (marketplace 2-sided) -->
+  <section class="seller-cta">
+    <div class="seller-cta-inner">
+      <div class="seller-cta-text">
+        <span class="seller-cta-eyebrow">▶ PRA QUEM VENDE</span>
+        <h2 class="seller-cta-headline">vende com a gente. <em>do brasil pro brasil.</em></h2>
+        <p class="seller-cta-sub">12% de comissão fixa. Pagamento em 14 dias. Frete subsidiado nos primeiros 30 pedidos. Sem mensalidade. Começa em 5 minutos.</p>
+      </div>
+      <div class="seller-cta-actions">
+        <a class="btn btn-yellow btn-lg" href="#">Quero vender →</a>
+        <a class="btn btn-paper btn-lg" href="#">Ver tarifas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <span class="t-mono-label-sharp">▶ NEWSLETTER</span>
+        <h3>Receba os <em>achadinhos</em> antes de todo mundo.</h3>
+        <p>Drops, cupons e curadoria semanal. Sem spam, prometo.</p>
+      </div>
+      <form class="newsletter-form" data-newsletter>
+        <input type="email" placeholder="seu@email.com" aria-label="Seu e-mail" required />
+        <button type="submit">Quero entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="br-stripe br-stripe-thick" aria-hidden="true">
+    <span class="br-stripe-green"></span>
+    <span class="br-stripe-yellow"></span>
+    <span class="br-stripe-blue"></span>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-mega">
+        ipê<em>·mercado</em>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Sobre</h5>
+          <p>Marketplace generalista feito com calor brasileiro. Achadinhos, eletrônicos, moda e mais, sempre com frete pra todo o BR.</p>
+        </div>
+        <div class="foot-col">
+          <h5>Loja</h5>
+          <a href="catalogo.html">Catálogo</a>
+          <a href="#produtos">Destaques</a>
+          <a href="carrinho.html">Carrinho</a>
+        </div>
+        <div class="foot-col">
+          <h5>Conta</h5>
+          <a href="login.html">Entrar</a>
+          <a href="login.html?mode=register">Criar conta</a>
+        </div>
+        <div class="foot-col">
+          <h5>Ajuda</h5>
+          <a href="#">Frete e prazos</a>
+          <a href="#">Trocas</a>
+          <a href="#">Contato</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 IpêMercado · feito por <h3>Daniel Tavares</h3></span>
+        <span>projeto pessoal sem fins lucrativos · dados via dummyjson.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTTOM NAV (mobile) -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html" class="is-active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V11z"/></svg>
+      <span>Início</span>
+    </a>
+    <a href="catalogo.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Buscar</span>
+    </a>
+    <a href="catalogo.html#categorias">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <span>Categorias</span>
+    </a>
+    <a href="carrinho.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+      <span>Carrinho</span>
+      <span class="badge-dot cart-badge" hidden>0</span>
+    </a>
+    <a href="conta.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+      <span>Conta</span>
+    </a>
+  </nav>
+
+  <!-- SCRIM -->
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <!-- MENU DRAWER -->
+  <aside class="menu-drawer" id="menuDrawer" aria-hidden="true" aria-label="Menu">
+    <div class="menu-drawer-head">
+      <a class="nav-brand" href="index.html">
+        <img class="nav-brand-mark" src="design-system/assets/logo-preto.png" alt="" aria-hidden="true" />
+        <span>ipê·mercado</span>
+      </a>
+      <button class="icon-btn" id="btnMenuClose" aria-label="Fechar menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="menu-drawer-body">
+      <a href="index.html">Início</a>
+      <a href="#produtos">Achados</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#manifesto">Histórias</a>
+
+      <div class="menu-section">Sua conta</div>
+      <a href="login.html">Entrar / Cadastrar</a>
+      <a href="carrinho.html">Carrinho</a>
+
+      <div class="menu-section">Ajuda</div>
+      <a href="#">Frete e prazos</a>
+      <a href="#">Trocas e devoluções</a>
+      <a href="#">Fale com a gente</a>
+    </div>
+    <div class="menu-drawer-foot">
+      <span class="t-mono-label">FEITO COM ❤ NO BRASIL 🇧🇷</span>
+    </div>
+  </aside>
+
+  <!-- CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrinho">
+    <div class="cart-drawer-head">
+      <div>
+        <h3>Seu carrinho</h3>
+        <span class="count" id="cartDrawerCount">0 itens</span>
+      </div>
+      <div class="cart-drawer-head-actions">
+        <a class="cart-drawer-fullpage" href="carrinho.html">ver completo →</a>
+        <button class="icon-btn" id="btnCartClose" aria-label="Fechar carrinho">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+    <div class="cart-drawer-foot" id="cartDrawerFoot" hidden>
+      <div class="cart-total">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-value" id="cartDrawerTotal">R$ 0,00</span>
+      </div>
+      <a class="btn btn-yellow btn-block btn-lg" href="carrinho.html">Finalizar compra</a>
+      <button type="button" class="btn btn-block" id="btnCartContinue">Continuar comprando</button>
+    </div>
+  </aside>
+
+  <!-- TOAST REGION -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/api.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/hero-slider.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/polish.js"></script>
+</body>
+</html>

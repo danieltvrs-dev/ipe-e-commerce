@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meus pedidos, IpêMercado</title>
+  <meta name="theme-color" content="#F5C518" />
+  <meta property="og:title" content="Meus pedidos, IpêMercado" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" type="image/png" href="design-system/assets/logo-preto.png" />
+  <link rel="apple-touch-icon" href="design-system/assets/logo-preto.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/pedidos.css" />
+</head>
+<body>
+  <!-- LOADING SPLASH -->
+  <div class="splash" aria-hidden="true"><div class="splash-mark"><img src="design-system/assets/logo-preto.png" alt="" /></div></div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span>SEUS PEDIDOS · RASTREIO EM TEMPO REAL · ENTREGA SEGURA<span class="dot">●</span>FEITO COM AMOR NO BR<span class="dot">●</span>SEUS PEDIDOS · RASTREIO EM TEMPO REAL · ENTREGA SEGURA<span class="dot">●</span>FEITO COM AMOR NO BR<span class="dot">●</span></span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-brand-mark" src="design-system/assets/logo-preto.png" alt="" aria-hidden="true" />
+      <span>ipê·mercado</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="catalogo.html">Catálogo</a>
+      <a class="nav-link" href="conta.html">Minha conta</a>
+    </div>
+    <div class="nav-actions">
+      <a class="icon-btn" href="conta.html" aria-label="Conta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a class="icon-btn" href="favoritos.html" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </a>
+      <a class="icon-btn" href="carrinho.html" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        <span class="badge-dot cart-badge" hidden>0</span>
+      </a>
+    </div>
+  </nav>
+
+  <section class="pedidos-breadcrumb">
+    <nav class="breadcrumb" aria-label="Trilha">
+      <a href="index.html">Início</a>
+      <span class="sep">›</span>
+      <a href="conta.html">Minha conta</a>
+      <span class="sep">›</span>
+      <span aria-current="page">Meus pedidos</span>
+    </nav>
+  </section>
+
+  <section class="pedidos-hero">
+    <div class="pedidos-hero-inner">
+      <span class="t-mono-label-sharp">▶ № 05 / HISTÓRICO</span>
+      <h1 class="pedidos-title">
+        seus <em class="word-mark word-mark-yellow">pedidos.</em>
+      </h1>
+      <p class="pedidos-sub" id="pedidosSub">pedidos no histórico</p>
+    </div>
+
+    <!-- Stats cards no hero -->
+    <div class="pedidos-stats" id="pedidosStats" hidden>
+      <div class="pedidos-stat">
+        <span class="t-mono-label">TOTAL DE PEDIDOS</span>
+        <strong id="statOrdersCount">0</strong>
+      </div>
+      <div class="pedidos-stat">
+        <span class="t-mono-label">TOTAL GASTO</span>
+        <strong id="statTotalSpent">R$ 0</strong>
+      </div>
+      <div class="pedidos-stat">
+        <span class="t-mono-label">EM TRÂNSITO</span>
+        <strong id="statInTransit">0</strong>
+      </div>
+      <div class="pedidos-stat">
+        <span class="t-mono-label">ENTREGUES</span>
+        <strong id="statDelivered">0</strong>
+      </div>
+    </div>
+  </section>
+
+  <div class="br-stripe" aria-hidden="true">
+    <span class="br-stripe-green"></span>
+    <span class="br-stripe-yellow"></span>
+    <span class="br-stripe-blue"></span>
+  </div>
+
+  <main class="pedidos-page">
+    <div class="pedidos-list" id="pedidosList"></div>
+
+    <!-- Empty state -->
+    <div class="pedidos-empty" id="pedidosEmpty" hidden>
+      <div class="empty-illustration" aria-hidden="true">
+        <svg viewBox="0 0 200 160">
+          <rect class="stroke" x="40" y="50" width="120" height="90"/>
+          <path class="stroke" d="M40 50 L60 30 L140 30 L160 50"/>
+          <line class="stroke" x1="70" y1="85" x2="130" y2="85"/>
+          <line class="stroke" x1="70" y1="105" x2="110" y2="105"/>
+          <circle class="fill" cx="155" cy="35" r="5"/>
+        </svg>
+      </div>
+      <span class="t-mono-label-sharp">№ 00 / VAZIO</span>
+      <h3>nenhum pedido <em class="t-serif">ainda.</em></h3>
+      <p>Quando você fizer uma compra, ela aparece aqui com o status em tempo real.</p>
+      <div class="pedidos-empty-actions">
+        <a class="btn btn-yellow btn-lg" href="catalogo.html">Comprar no catálogo</a>
+        <a class="btn btn-lg" href="index.html">Voltar pra home</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <span class="t-mono-label-sharp">▶ NEWSLETTER</span>
+        <h3>Receba os <em>achadinhos</em> antes de todo mundo.</h3>
+        <p>Drops, cupons e curadoria semanal. Sem spam, prometo.</p>
+      </div>
+      <form class="newsletter-form" data-newsletter>
+        <input type="email" placeholder="seu@email.com" aria-label="Seu e-mail" required />
+        <button type="submit">Quero entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="br-stripe br-stripe-thick" aria-hidden="true">
+    <span class="br-stripe-green"></span>
+    <span class="br-stripe-yellow"></span>
+    <span class="br-stripe-blue"></span>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-mega">ipê<em>·mercado</em></div>
+      <div class="foot-bottom">
+        <span>© 2026 IpêMercado · feito por <h3>Daniel Tavares</h3></span>
+        <span>projeto pessoal sem fins lucrativos · dados via dummyjson.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V11z"/></svg><span>Início</span></a>
+    <a href="catalogo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar</span></a>
+    <a href="carrinho.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span>Carrinho</span><span class="badge-dot cart-badge" hidden>0</span></a>
+    <a href="favoritos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Favoritos</span></a>
+    <a href="conta.html" class="is-active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span>Conta</span></a>
+  </nav>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/pedidos-page.js"></script>
+  <script src="js/polish.js"></script>
+</body>
+</html>

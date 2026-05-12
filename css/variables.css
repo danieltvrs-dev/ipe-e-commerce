@@ -1,0 +1,95 @@
+/* IpêMercado, Design tokens
+ * Importado/derivado do design-system/colors_and_type.css (v2, neo-brutalista).
+ * Sempre que ajustar tokens, manter sincronizado com o DS oficial.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&display=swap');
+
+:root {
+  /* === BRAND === */
+  --ipe-yellow: #F5C518;
+  --ipe-yellow-deep: #E0A800;
+  --ipe-yellow-soft: #FFF4C2;
+  --ipe-yellow-cream: #FFFCF5;
+
+  --ink: #0A0A0A;
+  --ink-2: #1A1A1A;
+  --ink-3: #525252;
+  --ink-4: #8A8A8A;
+
+  --paper: #FFFCF5;
+  --paper-2: #F4F0E6;
+  --paper-line: #E8E2D2;
+
+  --accent-pink: #FF3D7F;
+  --accent-blue: #1E40FF;
+  --accent-green: #00B86B;
+  --accent-red: #E03131;
+
+  /* === BANDEIRA BRASILEIRA === */
+  /* Cores do ipê-verde (Tabebuia heterophylla) e ipê-azul (Jacarandá),
+   * que coincidem com os tons da bandeira do Brasil. Amarelo já é
+   * --ipe-yellow. Usadas como ACENTOS junto do amarelo principal
+   * (footer stripe, word-marks no headline, manifesto, trust borders).
+   */
+  --brasil-yellow: #F5C518;        /* alias do --ipe-yellow */
+  --brasil-green: #009C3B;         /* verde da bandeira (pantone 355) */
+  --brasil-blue:  #002776;         /* azul-marinho da bandeira */
+  --brasil-green-deep: #007F30;
+  --brasil-blue-deep:  #001A4F;
+  --brasil-green-soft: #DCF3E4;
+  --brasil-blue-soft:  #DCE0EE;
+
+  /* === SEMANTIC === */
+  --bg: var(--paper);
+  --bg-elev: #FFFFFF;
+  --bg-flood: var(--ipe-yellow);
+  --bg-ink: var(--ink);
+
+  --fg: var(--ink);
+  --fg-on-yellow: var(--ink);
+  --fg-on-ink: var(--paper);
+  --fg-muted: var(--ink-3);
+  --fg-faint: var(--ink-4);
+
+  --border: var(--ink);
+  --border-soft: var(--paper-line);
+
+  /* === TYPE === */
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  --t-mega: clamp(64px, 14vw, 240px);
+  --t-display: clamp(48px, 8vw, 128px);
+  --t-h1: clamp(40px, 6vw, 88px);
+  --t-h2: clamp(28px, 4vw, 56px);
+  --t-h3: 28px;
+  --t-h4: 20px;
+  --t-body: 16px;
+  --t-small: 13px;
+  --t-mono-label: 12px;
+
+  /* === LAYOUT === */
+  --container: 1440px;
+  --pad-x: 32px;
+  --pad-x-mobile: 20px;
+  --gutter: 24px;
+
+  /* === MOTION === */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0.05, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-med: 360ms;
+  --dur-slow: 720ms;
+
+  /* === RADIUS === */
+  --r-0: 0;
+  --r-1: 2px;
+  --r-2: 6px;
+  --r-pill: 999px;
+
+  --shadow-float: 0 24px 48px -12px rgba(10, 10, 10, 0.18);
+  --shadow-hard: 4px 4px 0 0 var(--ink);
+  --shadow-hard-lg: 6px 6px 0 0 var(--ink);
+}

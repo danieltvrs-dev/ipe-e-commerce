@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finalizar compra, IpêMercado</title>
+  <meta name="theme-color" content="#F5C518" />
+  <meta property="og:title" content="Finalizar compra, IpêMercado" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" type="image/png" href="design-system/assets/logo-preto.png" />
+  <link rel="apple-touch-icon" href="design-system/assets/logo-preto.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/checkout.css" />
+</head>
+<body class="checkout-page-body">
+  <!-- LOADING SPLASH -->
+  <div class="splash" aria-hidden="true"><div class="splash-mark"><img src="design-system/assets/logo-preto.png" alt="" /></div></div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span>CHECKOUT SEGURO · SSL · DADOS PROTEGIDOS<span class="dot">●</span>FRETE GRÁTIS BR<span class="dot">●</span>12X SEM JUROS<span class="dot">●</span>CHECKOUT SEGURO · SSL · DADOS PROTEGIDOS<span class="dot">●</span>FRETE GRÁTIS BR<span class="dot">●</span>12X SEM JUROS<span class="dot">●</span></span>
+    </div>
+  </div>
+
+  <!-- Nav simplificada: só logo + sair -->
+  <nav class="nav checkout-nav">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-brand-mark" src="design-system/assets/logo-preto.png" alt="" aria-hidden="true" />
+      <span>ipê·mercado</span>
+    </a>
+    <a class="checkout-back" href="carrinho.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>Voltar ao carrinho</span>
+    </a>
+  </nav>
+
+  <!-- Stepper -->
+  <div class="checkout-stepper">
+    <div class="checkout-stepper-inner">
+      <div class="checkout-step is-active" data-step="1">
+        <span class="checkout-step-num">01</span>
+        <span class="checkout-step-label">Endereço</span>
+      </div>
+      <div class="checkout-step-line"></div>
+      <div class="checkout-step" data-step="2">
+        <span class="checkout-step-num">02</span>
+        <span class="checkout-step-label">Pagamento</span>
+      </div>
+      <div class="checkout-step-line"></div>
+      <div class="checkout-step" data-step="3">
+        <span class="checkout-step-num">03</span>
+        <span class="checkout-step-label">Revisão</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body: form (esquerda) + summary (direita) -->
+  <main class="checkout-shell">
+
+    <!-- FORMS -->
+    <section class="checkout-main">
+
+      <!-- STEP 1: ENDEREÇO -->
+      <section class="checkout-step-panel is-active" data-panel="1">
+        <header class="checkout-panel-head">
+          <span class="t-mono-label-sharp">▶ ETAPA 01 / 03</span>
+          <h2>onde a gente <em class="t-serif">entrega.</em></h2>
+        </header>
+
+        <form class="checkout-form" id="formAddress" novalidate>
+          <div class="checkout-grid-2">
+            <div class="field">
+              <label for="addrCep">CEP</label>
+              <input type="text" id="addrCep" name="cep" inputmode="numeric" maxlength="9" placeholder="01310-100" autocomplete="postal-code" required />
+              <span class="field-error" hidden></span>
+            </div>
+            <div class="field">
+              <label for="addrUf">Estado</label>
+              <select id="addrUf" name="uf" required>
+                <option value="">Selecione</option>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                <option selected>SP</option><option>SE</option><option>TO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="addrRua">Rua / Avenida</label>
+            <input type="text" id="addrRua" name="rua" placeholder="Av. Paulista" autocomplete="street-address" required />
+            <span class="field-error" hidden></span>
+          </div>
+
+          <div class="checkout-grid-2">
+            <div class="field">
+              <label for="addrNum">Número</label>
+              <input type="text" id="addrNum" name="num" placeholder="1578" inputmode="numeric" required />
+              <span class="field-error" hidden></span>
+            </div>
+            <div class="field">
+              <label for="addrCompl">Complemento <small>(opcional)</small></label>
+              <input type="text" id="addrCompl" name="complemento" placeholder="Apto 42, Bloco B" />
+            </div>
+          </div>
+
+          <div class="checkout-grid-2">
+            <div class="field">
+              <label for="addrBairro">Bairro</label>
+              <input type="text" id="addrBairro" name="bairro" placeholder="Bela Vista" required />
+              <span class="field-error" hidden></span>
+            </div>
+            <div class="field">
+              <label for="addrCidade">Cidade</label>
+              <input type="text" id="addrCidade" name="cidade" placeholder="São Paulo" required />
+              <span class="field-error" hidden></span>
+            </div>
+          </div>
+
+          <div class="checkout-options">
+            <label class="checkbox">
+              <input type="checkbox" id="saveAddress" checked />
+              <span>Salvar este endereço pra próximas compras</span>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <!-- STEP 2: PAGAMENTO -->
+      <section class="checkout-step-panel" data-panel="2" hidden>
+        <header class="checkout-panel-head">
+          <span class="t-mono-label-sharp">▶ ETAPA 02 / 03</span>
+          <h2>como você <em class="t-serif">paga.</em></h2>
+        </header>
+
+        <form class="checkout-form" id="formPayment" novalidate>
+          <!-- Método: PIX / CARTÃO / BOLETO -->
+          <div class="payment-methods" role="radiogroup" aria-label="Método de pagamento">
+
+            <label class="payment-method is-selected">
+              <input type="radio" name="method" value="pix" checked />
+              <div class="payment-method-head">
+                <span class="payment-method-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l4 4-4 4-4-4 4-4z"/><path d="M2 12l4-4 4 4-4 4-4-4z"/><path d="M22 12l-4-4-4 4 4 4 4-4z"/><path d="M12 22l4-4-4-4-4 4 4 4z"/></svg>
+                </span>
+                <div class="payment-method-info">
+                  <strong>PIX</strong>
+                  <span>5% off · aprovação em segundos</span>
+                </div>
+                <span class="payment-method-badge tag-green">−5%</span>
+              </div>
+              <div class="payment-method-detail">
+                <p>Você vai receber um QR code e a chave PIX após confirmar o pedido. <strong>Pagamento aprovado em até 1 minuto.</strong></p>
+              </div>
+            </label>
+
+            <label class="payment-method">
+              <input type="radio" name="method" value="credit" />
+              <div class="payment-method-head">
+                <span class="payment-method-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14"/><line x1="2" y1="11" x2="22" y2="11"/></svg>
+                </span>
+                <div class="payment-method-info">
+                  <strong>Cartão de crédito</strong>
+                  <span>até 12x sem juros</span>
+                </div>
+              </div>
+              <div class="payment-method-detail" hidden>
+                <div class="field">
+                  <label for="ccNumber">Número do cartão</label>
+                  <input type="text" id="ccNumber" name="ccNumber" placeholder="0000 0000 0000 0000" inputmode="numeric" maxlength="19" autocomplete="cc-number" />
+                </div>
+                <div class="checkout-grid-2">
+                  <div class="field">
+                    <label for="ccName">Nome impresso</label>
+                    <input type="text" id="ccName" name="ccName" placeholder="JOÃO DA SILVA" autocomplete="cc-name" />
+                  </div>
+                  <div class="field">
+                    <label for="ccExpiry">Validade</label>
+                    <input type="text" id="ccExpiry" name="ccExpiry" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp" />
+                  </div>
+                </div>
+                <div class="checkout-grid-2">
+                  <div class="field">
+                    <label for="ccCvv">CVV</label>
+                    <input type="text" id="ccCvv" name="ccCvv" placeholder="123" maxlength="4" autocomplete="cc-csc" />
+                  </div>
+                  <div class="field">
+                    <label for="ccInstallments">Parcelas</label>
+                    <select id="ccInstallments" name="installments">
+                      <option value="1">1x sem juros</option>
+                      <option value="2">2x sem juros</option>
+                      <option value="3">3x sem juros</option>
+                      <option value="6">6x sem juros</option>
+                      <option value="12" selected>12x sem juros</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+            <label class="payment-method">
+              <input type="radio" name="method" value="boleto" />
+              <div class="payment-method-head">
+                <span class="payment-method-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="4" x2="4" y2="20"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="10" y1="4" x2="10" y2="20"/><line x1="14" y1="4" x2="14" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="20" y1="4" x2="20" y2="20"/></svg>
+                </span>
+                <div class="payment-method-info">
+                  <strong>Boleto bancário</strong>
+                  <span>vence em 3 dias úteis</span>
+                </div>
+              </div>
+              <div class="payment-method-detail" hidden>
+                <p>O boleto é gerado após confirmação. <strong>Pagamento processado em até 2 dias úteis.</strong> Seu pedido é separado quando o boleto for pago.</p>
+              </div>
+            </label>
+
+          </div>
+        </form>
+      </section>
+
+      <!-- STEP 3: REVISÃO -->
+      <section class="checkout-step-panel" data-panel="3" hidden>
+        <header class="checkout-panel-head">
+          <span class="t-mono-label-sharp">▶ ETAPA 03 / 03</span>
+          <h2>tá tudo certo? <em class="t-serif">confere aí.</em></h2>
+        </header>
+
+        <div class="review-block">
+          <div class="review-block-head">
+            <span class="t-mono-label">ENDEREÇO DE ENTREGA</span>
+            <button type="button" class="review-edit" data-go-step="1">Editar</button>
+          </div>
+          <p class="review-content" id="reviewAddress"></p>
+        </div>
+
+        <div class="review-block">
+          <div class="review-block-head">
+            <span class="t-mono-label">PAGAMENTO</span>
+            <button type="button" class="review-edit" data-go-step="2">Editar</button>
+          </div>
+          <p class="review-content" id="reviewPayment"></p>
+        </div>
+
+        <div class="review-block">
+          <div class="review-block-head">
+            <span class="t-mono-label">ITENS DO PEDIDO</span>
+          </div>
+          <div class="review-items" id="reviewItems"></div>
+        </div>
+
+        <div class="review-terms">
+          <label class="checkbox">
+            <input type="checkbox" id="acceptTerms" required />
+            <span>Li e concordo com os <a href="#" data-stub>termos de compra</a> e a <a href="#" data-stub>política de privacidade</a>.</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Navegação entre steps -->
+      <nav class="checkout-nav-buttons">
+        <button type="button" class="btn" id="btnPrev" hidden>← Voltar</button>
+        <button type="button" class="btn btn-yellow btn-lg" id="btnNext">Continuar →</button>
+        <button type="button" class="btn btn-yellow btn-lg" id="btnConfirm" hidden disabled>Confirmar compra ✓</button>
+      </nav>
+    </section>
+
+    <!-- SUMMARY (sidebar) -->
+    <aside class="checkout-summary">
+      <h3>Resumo do pedido</h3>
+
+      <div class="checkout-summary-items" id="summaryItems"></div>
+
+      <div class="checkout-summary-row">
+        <span>Subtotal</span>
+        <strong id="summarySubtotal">R$ 0,00</strong>
+      </div>
+      <div class="checkout-summary-row">
+        <span>Frete</span>
+        <strong id="summaryShipping"></strong>
+      </div>
+      <div class="checkout-summary-row" id="summaryPixRow" hidden>
+        <span>PIX (−5%)</span>
+        <strong id="summaryPix" class="is-discount">−R$ 0,00</strong>
+      </div>
+
+      <div class="checkout-summary-total">
+        <span>Total</span>
+        <strong id="summaryTotal">R$ 0,00</strong>
+      </div>
+
+      <div class="checkout-trust">
+        <div><span class="t-mono-label-sharp">SSL</span><span>Compra segura</span></div>
+        <div><span class="t-mono-label-sharp">30D</span><span>Devolução grátis</span></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- MODAL: pedido confirmado -->
+  <div class="checkout-success" id="checkoutSuccess" hidden>
+    <div class="checkout-success-card">
+      <div class="checkout-success-num">№ ✓ / PEDIDO CONFIRMADO</div>
+      <div class="checkout-success-icon" aria-hidden="true">
+        <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="4"><circle cx="30" cy="30" r="26"/><path d="M18 31l8 8 16-18"/></svg>
+      </div>
+      <h2>seu pedido tá <em class="t-serif">a caminho.</em></h2>
+      <p>Pagamento aprovado. Você vai receber um e-mail com o código de rastreio em instantes.</p>
+      <div class="checkout-success-summary">
+        <div><span class="t-mono-label">PEDIDO</span><strong id="successOrderId"></strong></div>
+        <div><span class="t-mono-label">TOTAL</span><strong id="successTotal">R$ 0</strong></div>
+        <div><span class="t-mono-label">CHEGA EM</span><strong id="successEta"></strong></div>
+      </div>
+      <div class="checkout-success-actions">
+        <a class="btn btn-yellow btn-lg btn-block" href="pedidos.html">Ver meus pedidos</a>
+        <a class="btn btn-block" href="index.html">Voltar pra home</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/checkout-page.js"></script>
+  <script src="js/polish.js"></script>
+</body>
+</html>

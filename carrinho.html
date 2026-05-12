@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carrinho, IpêMercado</title>
+  <meta name="theme-color" content="#F5C518" />
+  <meta property="og:title" content="Carrinho, IpêMercado" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" type="image/png" href="design-system/assets/logo-preto.png" />
+  <link rel="apple-touch-icon" href="design-system/assets/logo-preto.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/carrinho.css" />
+</head>
+<body>
+  <!-- LOADING SPLASH -->
+  <div class="splash" aria-hidden="true"><div class="splash-mark"><img src="design-system/assets/logo-preto.png" alt="" /></div></div>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span>FRETE GRÁTIS BR INTEIRO ACIMA DE R$ 79<span class="dot">●</span>12X SEM JUROS<span class="dot">●</span>COMPRA SEGURA<span class="dot">●</span>FEITO NO BRASIL<span class="dot">●</span></span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-brand-mark" src="design-system/assets/logo-preto.png" alt="" aria-hidden="true" />
+      <span>ipê·mercado</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="catalogo.html">Continuar comprando</a>
+    </div>
+    <div class="nav-actions">
+      <a class="icon-btn" href="conta.html" aria-label="Conta" title="Conta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <section class="cart-breadcrumb">
+    <nav class="breadcrumb" aria-label="Trilha">
+      <a href="index.html">Início</a>
+      <span class="sep">›</span>
+      <span aria-current="page">Carrinho</span>
+    </nav>
+  </section>
+
+  <!-- HERO PAGE -->
+  <section class="cart-page-hero">
+    <div class="cart-page-hero-inner">
+      <span class="t-mono-label">№ 03 / FECHAMENTO</span>
+      <h1 class="cart-page-title">
+        seu <em class="t-serif word-mark word-mark-green">carrinho.</em>
+      </h1>
+      <p class="cart-page-sub" id="cartPageSub"></p>
+    </div>
+  </section>
+
+  <!-- CART -->
+  <main class="cart-page" id="cartPage">
+    <div class="cart-list" id="cartList">
+      <!-- Populated by JS -->
+    </div>
+
+    <aside class="cart-summary" id="cartSummary">
+      <h3>Resumo</h3>
+
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <strong id="sumSubtotal">R$ 0,00</strong>
+      </div>
+      <div class="cart-summary-row">
+        <span>Frete</span>
+        <strong id="sumShipping"></strong>
+      </div>
+      <div class="cart-summary-row" id="sumDiscountRow" hidden>
+        <span>Desconto</span>
+        <strong id="sumDiscount" class="is-discount">−R$ 0,00</strong>
+      </div>
+
+      <div class="cart-coupon">
+        <input type="text" id="couponInput" placeholder="Cupom (ex.: IPE10)" aria-label="Cupom" />
+        <button type="button" class="btn btn-sm" id="couponApply">Aplicar</button>
+      </div>
+      <div class="cart-coupon-hint" id="couponHint">
+        Cupons disponíveis: <code>IPE10</code> (10% off) · <code>BRASIL</code> (R$ 20 off)
+      </div>
+
+      <div class="cart-summary-total">
+        <span>Total</span>
+        <strong id="sumTotal">R$ 0,00</strong>
+      </div>
+
+      <div class="cart-summary-installments" id="sumInstallments"></div>
+
+      <button class="btn btn-yellow btn-block btn-lg" id="btnCheckout">Finalizar compra</button>
+      <a class="btn btn-block" href="catalogo.html">Continuar comprando</a>
+
+      <div class="cart-trust">
+        <div><span class="t-mono-label-sharp">SSL</span><span>Pagamento seguro</span></div>
+        <div><span class="t-mono-label-sharp">30 DIAS</span><span>Devolução grátis</span></div>
+        <div><span class="t-mono-label-sharp">12X</span><span>Sem juros</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- CHECKOUT MODAL (sucesso) -->
+  <div class="checkout-modal" id="checkoutModal" hidden>
+    <div class="checkout-card">
+      <div class="checkout-num">№ ✓ / PEDIDO CONFIRMADO</div>
+      <div class="checkout-icon">🎉</div>
+      <h2>seu pedido tá <em class="t-serif">a caminho.</em></h2>
+      <p>Sucesso! O pagamento foi aprovado e você vai receber um e-mail com o código de rastreio em instantes.</p>
+      <div class="checkout-summary">
+        <div class="checkout-summary-row">
+          <span class="t-mono-label">PEDIDO</span>
+          <strong id="checkoutOrderId">№ </strong>
+        </div>
+        <div class="checkout-summary-row">
+          <span class="t-mono-label">TOTAL</span>
+          <strong id="checkoutTotal">R$ 0,00</strong>
+        </div>
+        <div class="checkout-summary-row">
+          <span class="t-mono-label">CHEGA EM</span>
+          <strong id="checkoutEta">2–5 dias</strong>
+        </div>
+      </div>
+      <a class="btn btn-yellow btn-block btn-lg" href="index.html">Voltar pra vitrine</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <span class="t-mono-label-sharp">▶ NEWSLETTER</span>
+        <h3>Receba os <em>achadinhos</em> antes de todo mundo.</h3>
+        <p>Drops, cupons e curadoria semanal. Sem spam, prometo.</p>
+      </div>
+      <form class="newsletter-form" data-newsletter>
+        <input type="email" placeholder="seu@email.com" aria-label="Seu e-mail" required />
+        <button type="submit">Quero entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="br-stripe br-stripe-thick" aria-hidden="true">
+    <span class="br-stripe-green"></span>
+    <span class="br-stripe-yellow"></span>
+    <span class="br-stripe-blue"></span>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-mega">ipê<em>·mercado</em></div>
+      <div class="foot-bottom">
+        <span>© 2026 IpêMercado · feito por <h3>Daniel Tavares</h3></span>
+        <span>projeto pessoal sem fins lucrativos · dados via dummyjson.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V11z"/></svg><span>Início</span></a>
+    <a href="catalogo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar</span></a>
+    <a href="catalogo.html#categorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Categorias</span></a>
+    <a href="carrinho.html" class="is-active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span>Carrinho</span><span class="badge-dot cart-badge" hidden>0</span></a>
+    <a href="conta.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span>Conta</span></a>
+  </nav>
+
+  <script src="js/api.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cart-page.js"></script>
+  <script src="js/polish.js"></script>
+</body>
+</html>

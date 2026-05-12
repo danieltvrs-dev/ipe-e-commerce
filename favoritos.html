@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Favoritos, IpêMercado</title>
+  <meta name="description" content="Sua lista de produtos favoritos no IpêMercado." />
+  <meta name="theme-color" content="#F5C518" />
+  <meta property="og:title" content="Favoritos, IpêMercado" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" type="image/png" href="design-system/assets/logo-preto.png" />
+  <link rel="apple-touch-icon" href="design-system/assets/logo-preto.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/favoritos.css" />
+</head>
+<body>
+  <!-- LOADING SPLASH -->
+  <div class="splash" aria-hidden="true"><div class="splash-mark"><img src="design-system/assets/logo-preto.png" alt="" /></div></div>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span>SUA LISTA · SEU GOSTO · SEUS ACHADINHOS<span class="dot">●</span>FRETE GRÁTIS BR<span class="dot">●</span>FEITO NO BRASIL<span class="dot">●</span>SUA LISTA · SEU GOSTO · SEUS ACHADINHOS<span class="dot">●</span>FRETE GRÁTIS BR<span class="dot">●</span>FEITO NO BRASIL<span class="dot">●</span></span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-brand-mark" src="design-system/assets/logo-preto.png" alt="" aria-hidden="true" />
+      <span>ipê·mercado</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="catalogo.html">Catálogo</a>
+      <a class="nav-link" href="index.html#momentos">Momentos</a>
+    </div>
+    <div class="nav-actions">
+      <a class="icon-btn" href="conta.html" aria-label="Conta" title="Conta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a class="icon-btn" href="carrinho.html" aria-label="Carrinho" title="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        <span class="badge-dot cart-badge" hidden>0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <section class="favs-breadcrumb">
+    <nav class="breadcrumb" aria-label="Trilha">
+      <a href="index.html">Início</a>
+      <span class="sep">›</span>
+      <span aria-current="page">Favoritos</span>
+    </nav>
+  </section>
+
+  <!-- PAGE HERO -->
+  <section class="favs-hero">
+    <div class="favs-hero-inner">
+      <span class="t-mono-label-sharp">▶ № 04 / SUA LISTA</span>
+      <h1 class="favs-title">
+        seus <em class="word-mark word-mark-yellow">favoritos.</em>
+      </h1>
+      <p class="favs-sub" id="favsSub">produtos guardados pra mais tarde.</p>
+    </div>
+  </section>
+
+  <!-- FAIXA BR -->
+  <div class="br-stripe" aria-hidden="true">
+    <span class="br-stripe-green"></span>
+    <span class="br-stripe-yellow"></span>
+    <span class="br-stripe-blue"></span>
+  </div>
+
+  <!-- LISTA -->
+  <main class="favs-page" id="favsPage">
+
+    <!-- TOOLBAR -->
+    <div class="favs-toolbar" id="favsToolbar" hidden>
+      <div class="results-meta" id="favsMeta"></div>
+      <div class="favs-actions">
+        <button class="btn btn-sm" id="btnAddAllToCart" type="button">Pôr tudo no carrinho</button>
+        <button class="btn btn-sm" id="btnClearAll" type="button">Limpar lista</button>
+      </div>
+    </div>
+
+    <!-- GRID (populado via JS) -->
+    <div class="prods" id="favsGrid" aria-busy="true"></div>
+
+    <!-- EMPTY STATE -->
+    <div class="favs-empty" id="favsEmpty" hidden>
+      <div class="empty-illustration" aria-hidden="true">
+        <svg viewBox="0 0 200 160">
+          <path class="stroke" d="M100 130 L40 75 C40 55, 55 40, 75 40 C85 40, 95 45, 100 55 C105 45, 115 40, 125 40 C145 40, 160 55, 160 75 L100 130 Z"/>
+          <line class="stroke" x1="60" y1="70" x2="80" y2="70" stroke-dasharray="4 4"/>
+          <line class="stroke" x1="120" y1="70" x2="140" y2="70" stroke-dasharray="4 4"/>
+          <circle class="fill" cx="160" cy="40" r="6"/>
+        </svg>
+      </div>
+      <span class="t-mono-label-sharp">№ 00 / VAZIO</span>
+      <h3>nada salvo <em class="t-serif">por aqui.</em></h3>
+      <p>Quando você bater o ❤ num produto, ele aparece aqui pra você não esquecer.</p>
+      <div class="favs-empty-actions">
+        <a class="btn btn-yellow btn-lg" href="catalogo.html">Explorar catálogo</a>
+        <a class="btn btn-lg" href="index.html#momentos">Ver momentos</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <span class="t-mono-label-sharp">▶ NEWSLETTER</span>
+        <h3>Receba os <em>achadinhos</em> antes de todo mundo.</h3>
+        <p>Drops, cupons e curadoria semanal. Sem spam, prometo.</p>
+      </div>
+      <form class="newsletter-form" data-newsletter>
+        <input type="email" placeholder="seu@email.com" aria-label="Seu e-mail" required />
+        <button type="submit">Quero entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="br-stripe br-stripe-thick" aria-hidden="true">
+    <span class="br-stripe-green"></span>
+    <span class="br-stripe-yellow"></span>
+    <span class="br-stripe-blue"></span>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-mega">ipê<em>·mercado</em></div>
+      <div class="foot-bottom">
+        <span>projeto pessoal sem fins lucrativos · dados via dummyjson.com</span>
+        <span>projeto pessoal sem fins lucrativos · dados via dummyjson.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V11z"/></svg><span>Início</span></a>
+    <a href="catalogo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar</span></a>
+    <a href="catalogo.html#categorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Categorias</span></a>
+    <a href="carrinho.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span>Carrinho</span><span class="badge-dot cart-badge" hidden>0</span></a>
+    <a href="favoritos.html" class="is-active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Favoritos</span></a>
+  </nav>
+
+  <!-- TOAST -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/favoritos-page.js"></script>
+  <script src="js/polish.js"></script>
+</body>
+</html>
